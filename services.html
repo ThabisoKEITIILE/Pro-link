@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services – ProLink Botswana</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0A0D1A;--navy-card:#0F1220;--navy-light:#141826;--gold:#C8952A;--gold-light:#E8B44A;--gold-shine:#F5D070;--white:#FFFFFF;--silver:#B8C0CC;--silver-light:#E8EAF0;--text-muted:#7A8399;}
+  *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+  body{font-family:'Poppins',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+
+  nav{position:fixed;top:0;width:100%;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;background:rgba(10,13,26,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,149,42,0.15);}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold-shine));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:var(--navy);}
+  .logo-text{font-size:22px;font-weight:800;}.logo-text span{color:var(--gold);}
+  .nav-links{display:flex;gap:32px;list-style:none;}
+  .nav-links a{color:var(--silver-light);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.3s;}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold);}
+  .nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);padding:10px 24px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .hamburger span{width:24px;height:2px;background:var(--white);display:block;}
+  .mobile-menu{display:none;position:fixed;top:72px;left:0;width:100%;background:var(--navy-card);padding:24px 5%;flex-direction:column;gap:20px;border-bottom:1px solid rgba(200,149,42,0.2);z-index:999;}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{color:var(--silver-light);text-decoration:none;font-size:16px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+
+  .page-hero{padding:140px 5% 60px;background:linear-gradient(135deg,var(--navy) 0%,#0D1321 100%);position:relative;overflow:hidden;text-align:center;}
+  .page-hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:600px;background:radial-gradient(circle,rgba(200,149,42,0.1) 0%,transparent 70%);pointer-events:none;}
+  .section-label{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;display:block;}
+  .page-hero h1{font-size:clamp(36px,5vw,60px);font-weight:900;margin-bottom:16px;}
+  .page-hero h1 span{color:var(--gold);}
+  .page-hero p{font-size:17px;color:var(--silver);max-width:580px;margin:0 auto 36px;line-height:1.7;}
+
+  /* Search */
+  .search-bar{display:flex;max-width:700px;margin:0 auto;background:var(--navy-light);border:1px solid rgba(200,149,42,0.25);border-radius:14px;overflow:hidden;}
+  .search-bar input{flex:1;background:transparent;border:none;outline:none;padding:16px 20px;color:var(--white);font-size:15px;font-family:'Poppins',sans-serif;}
+  .search-bar input::placeholder{color:var(--text-muted);}
+  .search-bar button{background:linear-gradient(135deg,var(--gold),var(--gold-light));border:none;padding:16px 28px;color:var(--navy);font-weight:700;font-size:14px;cursor:pointer;font-family:'Poppins',sans-serif;}
+
+  /* Filter Tabs */
+  .filter-section{padding:32px 5%;background:var(--navy-card);border-bottom:1px solid rgba(200,149,42,0.1);}
+  .filter-tabs{display:flex;gap:12px;max-width:1200px;margin:0 auto;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+  .filter-tabs::-webkit-scrollbar{display:none;}
+  .filter-tab{background:var(--navy-light);border:1px solid rgba(200,149,42,0.15);color:var(--silver);padding:10px 20px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;white-space:nowrap;transition:all 0.2s;font-family:'Poppins',sans-serif;}
+  .filter-tab.active,.filter-tab:hover{background:rgba(200,149,42,0.15);border-color:var(--gold);color:var(--gold-light);}
+
+  /* Services Grid */
+  .services-section{padding:56px 5%;}
+  .services-inner{max-width:1200px;margin:0 auto;}
+  .category-header{display:flex;align-items:center;gap:16px;margin-bottom:28px;margin-top:48px;}
+  .category-header:first-child{margin-top:0;}
+  .cat-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+  .cat-title{font-size:22px;font-weight:800;}
+  .cat-count{margin-left:auto;font-size:13px;color:var(--gold);font-weight:600;background:rgba(200,149,42,0.1);border:1px solid rgba(200,149,42,0.25);padding:4px 14px;border-radius:20px;}
+  .providers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+  .provider-card{background:var(--navy-card);border:1px solid rgba(200,149,42,0.1);border-radius:16px;overflow:hidden;transition:all 0.3s;cursor:pointer;}
+  .provider-card:hover{border-color:rgba(200,149,42,0.35);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.35);}
+  .provider-img{width:100%;height:180px;object-fit:cover;}
+  .provider-body{padding:20px;}
+  .provider-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;}
+  .provider-name{font-size:16px;font-weight:700;margin-bottom:4px;}
+  .provider-role{font-size:13px;color:var(--gold);font-weight:500;}
+  .avail-badge{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:#22c55e;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap;}
+  .avail-badge.busy{background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:#ef4444;}
+  .provider-rating{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .stars{color:var(--gold);font-size:13px;}
+  .rating-num{font-weight:700;font-size:14px;}
+  .review-count{font-size:12px;color:var(--silver);}
+  .provider-location{font-size:13px;color:var(--silver);display:flex;align-items:center;gap:5px;margin-bottom:14px;}
+  .provider-price{font-size:14px;color:var(--white);margin-bottom:16px;font-weight:600;}
+  .provider-price span{color:var(--gold);font-size:18px;font-weight:800;}
+  .provider-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+  .p-tag{background:rgba(200,149,42,0.08);border:1px solid rgba(200,149,42,0.15);color:var(--silver-light);font-size:11px;padding:3px 10px;border-radius:10px;}
+  .provider-btns{display:flex;gap:10px;}
+  .btn-book{flex:1;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);padding:10px;border-radius:8px;font-size:13px;font-weight:700;border:none;cursor:pointer;font-family:'Poppins',sans-serif;text-align:center;text-decoration:none;display:block;}
+  .btn-profile{flex:1;background:transparent;border:1px solid rgba(200,149,42,0.3);color:var(--gold-light);padding:10px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;}
+
+  .divider{border:none;border-top:1px solid rgba(200,149,42,0.1);margin:48px 0;}
+
+  .verification-banner{background:var(--navy-card);border:1px solid rgba(200,149,42,0.2);border-radius:20px;padding:40px;margin:60px auto 0;max-width:1200px;display:flex;gap:40px;align-items:center;flex-wrap:wrap;}
+  .verify-steps{display:flex;gap:24px;flex:1;flex-wrap:wrap;}
+  .verify-step{display:flex;align-items:center;gap:12px;}
+  .verify-num{width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:var(--navy);flex-shrink:0;}
+  .verify-step p{font-size:13px;color:var(--silver);}<br>.verify-step strong{display:block;color:var(--white);font-size:14px;margin-bottom:2px;}
+  .verify-title{min-width:200px;}
+  .verify-title h3{font-size:20px;font-weight:800;margin-bottom:8px;}
+  .verify-title p{font-size:13px;color:var(--silver);}
+
+  footer{background:#07090F;padding:48px 5% 24px;border-top:1px solid rgba(200,149,42,0.15);}
+  .footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .footer-bottom p{color:var(--text-muted);font-size:13px;}
+  .footer-links{display:flex;gap:24px;}
+  .footer-links a{color:var(--text-muted);text-decoration:none;font-size:13px;}
+  .footer-links a:hover{color:var(--gold);}
+
+  @media(max-width:900px){.nav-links,.nav-cta{display:none;}.hamburger{display:flex;}.verification-banner{flex-direction:column;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo"><div class="logo-icon">P</div><span class="logo-text">Pro<span>Link</span></span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="services.html" class="active">Services</a></li>
+    <li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="register.html" class="nav-cta">Get Started</a>
+  <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+</div>
+
+<section class="page-hero">
+  <span class="section-label">All Services</span>
+  <h1>Find the <span>Right Professional</span><br>for Every Job</h1>
+  <p>Browse hundreds of verified professionals across all service categories in Botswana. Search by service or location to find help near you today.</p>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search services, providers or skills..." oninput="filterProviders(this.value)">
+    <button>Search</button>
+  </div>
+</section>
+
+<div class="filter-section">
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="setFilter('all',this)">All Services</button>
+    <button class="filter-tab" onclick="setFilter('automotive',this)">Automotive</button>
+    <button class="filter-tab" onclick="setFilter('plumbing',this)">Plumbing</button>
+    <button class="filter-tab" onclick="setFilter('electrical',this)">Electrical</button>
+    <button class="filter-tab" onclick="setFilter('cleaning',this)">Cleaning</button>
+    <button class="filter-tab" onclick="setFilter('construction',this)">Construction</button>
+    <button class="filter-tab" onclick="setFilter('beauty',this)">Beauty</button>
+    <button class="filter-tab" onclick="setFilter('tech',this)">Tech Support</button>
+    <button class="filter-tab" onclick="setFilter('events',this)">Events</button>
+  </div>
+</div>
+
+<section class="services-section">
+  <div class="services-inner">
+
+    <!-- AUTOMOTIVE -->
+    <div class="category-section" data-cat="automotive">
+      <div class="category-header">
+        <div class="cat-icon">🔧</div>
+        <div class="cat-title">Automotive Services</div>
+        <div class="cat-count">340+ Providers</div>
+      </div>
+      <div class="providers-grid">
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=400&q=80" alt="Auto">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Top Gear Auto Services</div><div class="provider-role">Mechanic</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.8</span><span class="review-count">(124)</span></div>
+            <div class="provider-location">📍 Gaborone, Block 8 · 2.1 km away</div>
+            <div class="provider-price">From <span>P150</span> / service</div>
+            <div class="provider-tags"><span class="p-tag">Engine Repair</span><span class="p-tag">Servicing</span><span class="p-tag">Brakes</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400&q=80" alt="Auto">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Pitstop Autos</div><div class="provider-role">Mechanic</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.4</span><span class="review-count">(64)</span></div>
+            <div class="provider-location">📍 Gaborone, Broadhurst · 2.3 km</div>
+            <div class="provider-price">From <span>P120</span> / service</div>
+            <div class="provider-tags"><span class="p-tag">Tires</span><span class="p-tag">Suspension</span><span class="p-tag">AC Repair</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1632823469850-2f77cd9d5397?w=400&q=80" alt="Auto">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Speedy Auto Care</div><div class="provider-role">Mechanic</div></div><span class="avail-badge busy">Busy</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.7</span><span class="review-count">(120)</span></div>
+            <div class="provider-location">📍 Gaborone, Tlokweng · 3.8 km</div>
+            <div class="provider-price">From <span>P180</span> / service</div>
+            <div class="provider-tags"><span class="p-tag">Diagnostics</span><span class="p-tag">Gearbox</span><span class="p-tag">Bodywork</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- PLUMBING -->
+    <div class="category-section" data-cat="plumbing">
+      <div class="category-header">
+        <div class="cat-icon">🚰</div>
+        <div class="cat-title">Plumbing Services</div>
+        <div class="cat-count">210+ Providers</div>
+      </div>
+      <div class="providers-grid">
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Plumbing">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Prime Plumbing</div><div class="provider-role">Plumber</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.9</span><span class="review-count">(98)</span></div>
+            <div class="provider-location">📍 Francistown · 3.1 km</div>
+            <div class="provider-price">From <span>P200</span> / service</div>
+            <div class="provider-tags"><span class="p-tag">Leak Repair</span><span class="p-tag">Geyser</span><span class="p-tag">Drainage</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80" alt="Plumbing">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">BW Plumbers</div><div class="provider-role">Plumber</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.6</span><span class="review-count">(55)</span></div>
+            <div class="provider-location">📍 Gaborone, Mogoditshane · 4.2 km</div>
+            <div class="provider-price">From <span>P180</span> / service</div>
+            <div class="provider-tags"><span class="p-tag">Pipes</span><span class="p-tag">Taps</span><span class="p-tag">Toilets</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ELECTRICAL -->
+    <div class="category-section" data-cat="electrical">
+      <div class="category-header">
+        <div class="cat-icon">⚡</div>
+        <div class="cat-title">Electrical Services</div>
+        <div class="cat-count">185+ Providers</div>
+      </div>
+      <div class="providers-grid">
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&q=80" alt="Electrical">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Sparks Electrical</div><div class="provider-role">Electrician</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.7</span><span class="review-count">(87)</span></div>
+            <div class="provider-location">📍 Gaborone, CBD · 1.8 km</div>
+            <div class="provider-price">From <span>P250</span> / service</div>
+            <div class="provider-tags"><span class="p-tag">Wiring</span><span class="p-tag">Solar</span><span class="p-tag">CCTV</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=400&q=80" alt="Electrical">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Power Pro Electricians</div><div class="provider-role">Electrician</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.5</span><span class="review-count">(60)</span></div>
+            <div class="provider-location">📍 Gaborone, Extension 15 · 3.5 km</div>
+            <div class="provider-price">From <span>P220</span> / service</div>
+            <div class="provider-tags"><span class="p-tag">DB Boards</span><span class="p-tag">Lighting</span><span class="p-tag">Faults</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- CLEANING -->
+    <div class="category-section" data-cat="cleaning">
+      <div class="category-header">
+        <div class="cat-icon">🧹</div>
+        <div class="cat-title">Cleaning Services</div>
+        <div class="cat-count">290+ Providers</div>
+      </div>
+      <div class="providers-grid">
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&q=80" alt="Cleaning">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Shine Clean Services</div><div class="provider-role">Cleaning</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.9</span><span class="review-count">(201)</span></div>
+            <div class="provider-location">📍 Gaborone · 1.5 km</div>
+            <div class="provider-price">From <span>P80</span> / hour</div>
+            <div class="provider-tags"><span class="p-tag">Deep Clean</span><span class="p-tag">Office</span><span class="p-tag">Post-Build</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1527515637462-cff94aca208b?w=400&q=80" alt="Cleaning">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Crystal Clean BW</div><div class="provider-role">Cleaning</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.8</span><span class="review-count">(143)</span></div>
+            <div class="provider-location">📍 Gaborone, Phakalane · 5.2 km</div>
+            <div class="provider-price">From <span>P70</span> / hour</div>
+            <div class="provider-tags"><span class="p-tag">Home Clean</span><span class="p-tag">Carpet</span><span class="p-tag">Windows</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- CONSTRUCTION -->
+    <div class="category-section" data-cat="construction">
+      <div class="category-header">
+        <div class="cat-icon">🏗</div>
+        <div class="cat-title">Construction Services</div>
+        <div class="cat-count">420+ Providers</div>
+      </div>
+      <div class="providers-grid">
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=80" alt="Construction">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">BuildRight Construction</div><div class="provider-role">Builder</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.6</span><span class="review-count">(76)</span></div>
+            <div class="provider-location">📍 Gaborone · 3.0 km</div>
+            <div class="provider-price">From <span>P500</span> / day</div>
+            <div class="provider-tags"><span class="p-tag">Brick Laying</span><span class="p-tag">Roofing</span><span class="p-tag">Renovation</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- BEAUTY -->
+    <div class="category-section" data-cat="beauty">
+      <div class="category-header">
+        <div class="cat-icon">💄</div>
+        <div class="cat-title">Beauty & Wellness</div>
+        <div class="cat-count">360+ Providers</div>
+      </div>
+      <div class="providers-grid">
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1560066984-138daaa4e4e8?w=400&q=80" alt="Beauty">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Glow Beauty Studio</div><div class="provider-role">Beauty</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.9</span><span class="review-count">(188)</span></div>
+            <div class="provider-location">📍 Gaborone, Game City · 2.8 km</div>
+            <div class="provider-price">From <span>P60</span> / service</div>
+            <div class="provider-tags"><span class="p-tag">Hair</span><span class="p-tag">Nails</span><span class="p-tag">Makeup</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1470259078422-826894b933aa?w=400&q=80" alt="Beauty">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Spa by Kefilwe</div><div class="provider-role">Wellness</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.8</span><span class="review-count">(97)</span></div>
+            <div class="provider-location">📍 Gaborone, Riverwalk · 1.9 km</div>
+            <div class="provider-price">From <span>P120</span> / session</div>
+            <div class="provider-tags"><span class="p-tag">Massage</span><span class="p-tag">Facials</span><span class="p-tag">Waxing</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- TECH -->
+    <div class="category-section" data-cat="tech">
+      <div class="category-header">
+        <div class="cat-icon">💻</div>
+        <div class="cat-title">Tech Support</div>
+        <div class="cat-count">130+ Providers</div>
+      </div>
+      <div class="providers-grid">
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80" alt="Tech">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">TechFix BW</div><div class="provider-role">IT Support</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.7</span><span class="review-count">(72)</span></div>
+            <div class="provider-location">📍 Gaborone · 2.4 km</div>
+            <div class="provider-price">From <span>P100</span> / service</div>
+            <div class="provider-tags"><span class="p-tag">PC Repair</span><span class="p-tag">Networking</span><span class="p-tag">CCTV</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- EVENTS -->
+    <div class="category-section" data-cat="events">
+      <div class="category-header">
+        <div class="cat-icon">🎪</div>
+        <div class="cat-title">Events & Photography</div>
+        <div class="cat-count">200+ Providers</div>
+      </div>
+      <div class="providers-grid">
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?w=400&q=80" alt="Events">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Moments Photography</div><div class="provider-role">Photographer</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.9</span><span class="review-count">(112)</span></div>
+            <div class="provider-location">📍 Gaborone · 1.2 km</div>
+            <div class="provider-price">From <span>P300</span> / event</div>
+            <div class="provider-tags"><span class="p-tag">Weddings</span><span class="p-tag">Portraits</span><span class="p-tag">Corporate</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+        <div class="provider-card" onclick="window.location='booking.html'">
+          <img class="provider-img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&q=80" alt="Events">
+          <div class="provider-body">
+            <div class="provider-top"><div><div class="provider-name">Grand Events BW</div><div class="provider-role">Event Manager</div></div><span class="avail-badge">Available</span></div>
+            <div class="provider-rating"><span class="stars">★★★★★</span><span class="rating-num">4.8</span><span class="review-count">(89)</span></div>
+            <div class="provider-location">📍 Gaborone, CBD · 0.8 km</div>
+            <div class="provider-price">From <span>P800</span> / event</div>
+            <div class="provider-tags"><span class="p-tag">Décor</span><span class="p-tag">Catering</span><span class="p-tag">DJ</span></div>
+            <div class="provider-btns"><a href="booking.html" class="btn-book">Book Now</a><button class="btn-profile">Profile</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verification banner -->
+    <div class="verification-banner">
+      <div class="verify-title">
+        <span class="section-label">Verification</span>
+        <h3>Every Provider is Verified</h3>
+        <p>Trust is our most important feature.</p>
+      </div>
+      <div class="verify-steps">
+        <div class="verify-step"><div class="verify-num">1</div><div><strong>Register</strong><p>Provider submits details</p></div></div>
+        <div class="verify-step"><div class="verify-num">2</div><div><strong>Document Review</strong><p>Omang & certificates</p></div></div>
+        <div class="verify-step"><div class="verify-num">3</div><div><strong>Work Portfolio</strong><p>Photos of past work</p></div></div>
+        <div class="verify-step"><div class="verify-num">4</div><div><strong>Approved & Badged</strong><p>Verified badge awarded</p></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom">
+    <p>© 2024 ProLink · Powered by Bosele Legacy Holdings LLC</p>
+    <div class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+  </div>
+</footer>
+
+<script>
+  function setFilter(cat, btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.category-section').forEach(s => {
+      if (cat === 'all' || s.dataset.cat === cat) { s.style.display = ''; }
+      else { s.style.display = 'none'; }
+    });
+    document.querySelectorAll('.divider').forEach(d => d.style.display = cat === 'all' ? '' : 'none');
+  }
+  function filterProviders(q) {
+    if (!q) { document.querySelectorAll('.category-section,.divider').forEach(s => s.style.display = ''); return; }
+    const lq = q.toLowerCase();
+    document.querySelectorAll('.category-section').forEach(s => {
+      const visible = Array.from(s.querySelectorAll('.provider-card')).filter(c => c.textContent.toLowerCase().includes(lq));
+      s.style.display = visible.length ? '' : 'none';
+    });
+  }
+  const observer = new IntersectionObserver(e => e.forEach(el => {
+    if(el.isIntersecting){el.target.style.opacity='1';el.target.style.transform='translateY(0)';}
+  }),{threshold:0.1});
+  document.querySelectorAll('.provider-card').forEach(el => {
+    el.style.opacity='0';el.style.transform='translateY(20px)';el.style.transition='opacity 0.5s ease,transform 0.5s ease';observer.observe(el);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us – ProLink Botswana</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#0A0D1A; --navy-card:#0F1220; --navy-light:#141826;
+    --gold:#C8952A; --gold-light:#E8B44A; --gold-shine:#F5D070;
+    --white:#FFFFFF; --silver:#B8C0CC; --silver-light:#E8EAF0; --text-muted:#7A8399;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Poppins',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;}
+
+  nav{position:fixed;top:0;width:100%;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;background:rgba(10,13,26,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,149,42,0.15);}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold-shine));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:var(--navy);}
+  .logo-text{font-size:22px;font-weight:800;}
+  .logo-text span{color:var(--gold);}
+  .nav-links{display:flex;gap:32px;list-style:none;}
+  .nav-links a{color:var(--silver-light);text-decoration:none;font-size:14px;font-weight:500;transition:color 0.3s;}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold);}
+  .nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);padding:10px 24px;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .hamburger span{width:24px;height:2px;background:var(--white);display:block;}
+  .mobile-menu{display:none;position:fixed;top:72px;left:0;width:100%;background:var(--navy-card);padding:24px 5%;flex-direction:column;gap:20px;border-bottom:1px solid rgba(200,149,42,0.2);z-index:999;}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{color:var(--silver-light);text-decoration:none;font-size:16px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+
+  .page-hero{padding:140px 5% 80px;background:linear-gradient(135deg,var(--navy) 0%,#0D1321 100%);position:relative;overflow:hidden;text-align:center;}
+  .page-hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:600px;background:radial-gradient(circle,rgba(200,149,42,0.1) 0%,transparent 70%);pointer-events:none;}
+  .section-label{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;display:block;}
+  .page-hero h1{font-size:clamp(36px,5vw,60px);font-weight:900;line-height:1.15;margin-bottom:20px;}
+  .page-hero h1 span{color:var(--gold);}
+  .page-hero p{font-size:18px;color:var(--silver);max-width:620px;margin:0 auto;line-height:1.7;}
+
+  .section{padding:80px 5%;}
+  .section-alt{background:var(--navy-card);}
+  .inner{max-width:1100px;margin:0 auto;}
+  .section-header{text-align:center;margin-bottom:56px;}
+  .section-header h2{font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:16px;}
+  .section-header p{color:var(--silver);font-size:16px;max-width:560px;margin:0 auto;line-height:1.7;}
+
+  /* Mission Vision Story */
+  .mvs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;}
+  .mvs-card{background:var(--navy-light);border:1px solid rgba(200,149,42,0.15);border-radius:20px;padding:36px 28px;transition:all 0.3s;}
+  .mvs-card:hover{border-color:rgba(200,149,42,0.4);transform:translateY(-4px);}
+  .mvs-icon{width:56px;height:56px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px;}
+  .mvs-card h3{font-size:20px;font-weight:800;margin-bottom:14px;color:var(--gold);}
+  .mvs-card p{color:var(--silver);font-size:15px;line-height:1.75;}
+
+  /* Founder */
+  .founder-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .founder-img{position:relative;}
+  .founder-img img{width:100%;border-radius:24px;object-fit:cover;height:500px;box-shadow:0 32px 80px rgba(0,0,0,0.5);}
+  .founder-badge{position:absolute;bottom:-20px;right:-20px;background:var(--navy-card);border:1px solid rgba(200,149,42,0.3);border-radius:16px;padding:20px 24px;text-align:center;}
+  .founder-badge .num{font-size:36px;font-weight:900;color:var(--gold);}
+  .founder-badge .label{font-size:13px;color:var(--silver);}
+  .founder-content h2{font-size:clamp(28px,3.5vw,42px);font-weight:800;margin-bottom:20px;line-height:1.2;}
+  .founder-content h2 span{color:var(--gold);}
+  .founder-content p{color:var(--silver);font-size:15px;line-height:1.8;margin-bottom:16px;}
+  .founder-signature{margin-top:28px;padding-top:24px;border-top:1px solid rgba(200,149,42,0.2);}
+  .founder-signature .name{font-size:18px;font-weight:800;color:var(--gold);}
+  .founder-signature .role{font-size:13px;color:var(--silver);}
+
+  /* Values */
+  .values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;}
+  .value-card{background:var(--navy-light);border:1px solid rgba(200,149,42,0.1);border-radius:16px;padding:28px 24px;text-align:center;transition:all 0.3s;}
+  .value-card:hover{border-color:rgba(200,149,42,0.35);transform:translateY(-4px);}
+  .value-icon{font-size:36px;margin-bottom:16px;display:block;}
+  .value-card h3{font-size:16px;font-weight:700;margin-bottom:10px;color:var(--gold-light);}
+  .value-card p{font-size:13px;color:var(--silver);line-height:1.65;}
+
+  /* Team */
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px;}
+  .team-card{background:var(--navy-light);border:1px solid rgba(200,149,42,0.1);border-radius:20px;padding:32px 24px;text-align:center;transition:all 0.3s;}
+  .team-card:hover{border-color:rgba(200,149,42,0.35);transform:translateY(-4px);}
+  .team-photo{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);margin:0 auto 16px;}
+  .team-name{font-size:17px;font-weight:700;margin-bottom:5px;}
+  .team-role{font-size:13px;color:var(--gold);font-weight:500;margin-bottom:12px;}
+  .team-bio{font-size:13px;color:var(--silver);line-height:1.6;}
+
+  /* Roadmap */
+  .roadmap{max-width:800px;margin:0 auto;}
+  .roadmap-item{display:flex;gap:24px;margin-bottom:40px;position:relative;}
+  .roadmap-item:last-child{margin-bottom:0;}
+  .roadmap-left{display:flex;flex-direction:column;align-items:center;gap:0;}
+  .roadmap-dot{width:48px;height:48px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:var(--navy);flex-shrink:0;}
+  .roadmap-dot.future{background:var(--navy-light);border:2px solid rgba(200,149,42,0.3);color:var(--gold);}
+  .roadmap-line{width:2px;flex:1;background:linear-gradient(180deg,var(--gold),rgba(200,149,42,0.1));min-height:40px;}
+  .roadmap-content{background:var(--navy-card);border:1px solid rgba(200,149,42,0.15);border-radius:16px;padding:24px 28px;flex:1;margin-bottom:16px;}
+  .roadmap-content .phase{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+  .roadmap-content h3{font-size:17px;font-weight:700;margin-bottom:10px;}
+  .roadmap-content p{font-size:14px;color:var(--silver);line-height:1.6;}
+  .roadmap-content .status{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;}
+  .status-live{background:rgba(34,197,94,0.1);color:#22c55e;border:1px solid rgba(34,197,94,0.3);}
+  .status-coming{background:rgba(200,149,42,0.1);color:var(--gold);border:1px solid rgba(200,149,42,0.3);}
+
+  /* Why ProLink */
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+  .why-card{background:var(--navy-light);border:1px solid rgba(200,149,42,0.1);border-radius:16px;padding:28px;display:flex;gap:20px;align-items:flex-start;transition:all 0.3s;}
+  .why-card:hover{border-color:rgba(200,149,42,0.35);}
+  .why-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+  .why-card h3{font-size:16px;font-weight:700;margin-bottom:8px;}
+  .why-card p{font-size:13px;color:var(--silver);line-height:1.6;}
+
+  .cta-section{padding:80px 5%;text-align:center;background:linear-gradient(135deg,var(--navy-card),#0D1321);}
+  .cta-section h2{font-size:clamp(28px,4vw,44px);font-weight:900;margin-bottom:16px;}
+  .cta-section h2 span{color:var(--gold);}
+  .cta-section p{color:var(--silver);font-size:16px;margin-bottom:36px;max-width:500px;margin-left:auto;margin-right:auto;}
+  .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);padding:14px 32px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;display:inline-block;transition:all 0.2s;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(200,149,42,0.4);}
+  .btn-outline{border:2px solid rgba(200,149,42,0.5);color:var(--gold-light);padding:14px 32px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;display:inline-block;transition:all 0.3s;}
+  .btn-outline:hover{background:rgba(200,149,42,0.1);}
+
+  footer{background:#07090F;padding:48px 5% 24px;border-top:1px solid rgba(200,149,42,0.15);}
+  .footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .footer-bottom p{color:var(--text-muted);font-size:13px;}
+  .footer-links{display:flex;gap:24px;}
+  .footer-links a{color:var(--text-muted);text-decoration:none;font-size:13px;transition:color 0.2s;}
+  .footer-links a:hover{color:var(--gold);}
+
+  @media(max-width:900px){
+    .founder-grid{grid-template-columns:1fr;}
+    .founder-img{display:none;}
+    .nav-links,.nav-cta{display:none;}
+    .hamburger{display:flex;}
+  }
+  @media(max-width:600px){.roadmap-item{flex-direction:column;} .roadmap-left{flex-direction:row;} .roadmap-line{display:none;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo"><div class="logo-icon">P</div><span class="logo-text">Pro<span>Link</span></span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="register.html" class="nav-cta">Get Started</a>
+  <div class="hamburger" onclick="document.getElementById('mobileMenu').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <span class="section-label">About ProLink</span>
+  <h1>Built for Botswana.<br>Built on <span>Trust</span>.</h1>
+  <p>We exist to connect every person in Botswana with a skilled, verified professional — making quality work accessible to all, and creating opportunity for every worker.</p>
+</section>
+
+<!-- MISSION VISION VALUES -->
+<section class="section">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-label">What Drives Us</span>
+      <h2>Mission. Vision. Purpose.</h2>
+      <p>Three pillars that guide every decision we make at ProLink.</p>
+    </div>
+    <div class="mvs-grid">
+      <div class="mvs-card">
+        <div class="mvs-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To connect every person in Botswana with trusted, verified service professionals — making quality work accessible, fast and reliable for everyone, everywhere in the country.</p>
+      </div>
+      <div class="mvs-card">
+        <div class="mvs-icon">🌅</div>
+        <h3>Our Vision</h3>
+        <p>A Botswana where no job goes undone for lack of a trusted professional, and where every skilled worker has a fair opportunity to grow their business and build their legacy.</p>
+      </div>
+      <div class="mvs-card">
+        <div class="mvs-icon">💡</div>
+        <h3>Why We Exist</h3>
+        <p>Too many Batswana struggle to find reliable help. Too many skilled workers struggle to find clients. ProLink closes this gap — with technology, trust and community at the centre.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER STORY -->
+<section class="section section-alt">
+  <div class="inner">
+    <div class="founder-grid">
+      <div class="founder-img">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="Founder">
+        <div class="founder-badge"><div class="num">2024</div><div class="label">Founded in Gaborone</div></div>
+      </div>
+      <div class="founder-content">
+        <span class="section-label">Our Story</span>
+        <h2>Born From a <span>Real Problem</span> in Botswana</h2>
+        <p>It started with a leaking pipe and a week of phone calls. Our founder, frustrated by the impossibility of finding a trusted plumber in Gaborone, decided to build the solution Botswana deserved.</p>
+        <p>Bosele Legacy Holdings LLC was incorporated with one purpose: to use technology to connect Botswana's talented, hardworking tradespeople with the customers who need them — transparently, safely and efficiently.</p>
+        <p>ProLink was born from that idea. Inspired by the dawn — "Bosele" meaning first light — we believe every morning brings new opportunity: for customers to get the help they need, and for workers to build the businesses and legacies they deserve.</p>
+        <p>Today, ProLink is Botswana's fastest-growing professional services platform, with thousands of verified providers across all major towns and cities — and we're just getting started.</p>
+        <div class="founder-signature">
+          <div class="name">Bosele Legacy Holdings LLC</div>
+          <div class="role">Building Legacies. Empowering Futures.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-label">Our Values</span>
+      <h2>What We Stand For</h2>
+      <p>These aren't just words on a wall — they are the decisions we make every day.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card"><span class="value-icon">🛡</span><h3>Trust First</h3><p>Every provider is verified with Omang, trade certificates and portfolio review before they can take a booking.</p></div>
+      <div class="value-card"><span class="value-icon">⭐</span><h3>Quality Work</h3><p>We maintain high standards through real customer reviews, ratings and a continuous verification process.</p></div>
+      <div class="value-card"><span class="value-icon">🤝</span><h3>Fair Opportunity</h3><p>Every skilled worker deserves a platform to grow. We charge no upfront fees and support providers at every step.</p></div>
+      <div class="value-card"><span class="value-icon">🔒</span><h3>Secure & Safe</h3><p>Payments are held in escrow until job completion. Your money is never at risk on ProLink.</p></div>
+      <div class="value-card"><span class="value-icon">🌍</span><h3>Built for Botswana</h3><p>Designed specifically for Botswana's culture, payment systems and the realities of our local service economy.</p></div>
+      <div class="value-card"><span class="value-icon">📈</span><h3>Community Growth</h3><p>When professionals grow, their families grow. When families grow, Botswana grows. That's our real metric.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section section-alt">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-label">Our Team</span>
+      <h2>The People Behind ProLink</h2>
+      <p>A passionate team of Batswana and Africans building technology that makes a difference at home.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <img class="team-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="CEO">
+        <div class="team-name">Kabelo Bosele</div>
+        <div class="team-role">Founder & CEO</div>
+        <p class="team-bio">Visionary behind ProLink. Software engineer and entrepreneur determined to transform Botswana's service economy.</p>
+      </div>
+      <div class="team-card">
+        <img class="team-photo" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80" alt="COO">
+        <div class="team-name">Mpho Seretse</div>
+        <div class="team-role">Chief Operations Officer</div>
+        <p class="team-bio">10+ years in operations and logistics. Ensures every booking runs smoothly from request to completion.</p>
+      </div>
+      <div class="team-card">
+        <img class="team-photo" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" alt="CTO">
+        <div class="team-name">Tebogo Molefe</div>
+        <div class="team-role">Chief Technology Officer</div>
+        <p class="team-bio">Full-stack engineer building the platform that connects Botswana's professionals with those who need them.</p>
+      </div>
+      <div class="team-card">
+        <img class="team-photo" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80" alt="Marketing">
+        <div class="team-name">Kefilwe Dube</div>
+        <div class="team-role">Head of Marketing</div>
+        <p class="team-bio">Brand storyteller and growth strategist. Bringing ProLink's story to every corner of Botswana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GROWTH ROADMAP -->
+<section class="section">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-label">Our Journey</span>
+      <h2>Where We're Going</h2>
+      <p>We are building Botswana's most trusted professional network — step by step.</p>
+    </div>
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-dot">1</div>
+          <div class="roadmap-line"></div>
+        </div>
+        <div class="roadmap-content">
+          <div class="phase">Phase 1 · 2024</div>
+          <h3>Launch – Gaborone & Francistown</h3>
+          <p>Platform launch with core services: Automotive, Plumbing, Electrical and Cleaning. Onboarding 500+ verified professionals in the two major cities.</p>
+          <span class="status status-live">Live Now</span>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-dot">2</div>
+          <div class="roadmap-line"></div>
+        </div>
+        <div class="roadmap-content">
+          <div class="phase">Phase 2 · 2025</div>
+          <h3>National Expansion</h3>
+          <p>Expand to Maun, Kasane, Serowe, Kanye and all major towns. Add Construction, Beauty, Events and Education categories. Launch mobile apps on iOS and Android.</p>
+          <span class="status status-coming">In Progress</span>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-dot future">3</div>
+          <div class="roadmap-line"></div>
+        </div>
+        <div class="roadmap-content">
+          <div class="phase">Phase 3 · 2025–2026</div>
+          <h3>AI & Smart Matching</h3>
+          <p>AI-powered job matching, intelligent chatbot support and fraud detection. ProLink becomes smarter — connecting the right professional to the right job instantly.</p>
+          <span class="status status-coming">Coming Soon</span>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-dot future">4</div>
+        </div>
+        <div class="roadmap-content">
+          <div class="phase">Phase 4 · 2026+</div>
+          <h3>Regional Africa Expansion</h3>
+          <p>Expand ProLink to Zimbabwe, Zambia, Namibia and South Africa — bringing the same trust-first professional platform to the broader SADC region.</p>
+          <span class="status status-coming">Future</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY PROLINK -->
+<section class="section section-alt">
+  <div class="inner">
+    <div class="section-header">
+      <span class="section-label">Why Choose Us</span>
+      <h2>Why Botswana Trusts ProLink</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">✅</div><div><h3>Fully Verified Professionals</h3><p>Omang, trade certificates and business licenses checked before any provider goes live on the platform.</p></div></div>
+      <div class="why-card"><div class="why-icon">🔒</div><div><h3>Escrow Payment Protection</h3><p>Your payment is held securely and only released to the provider once you confirm the job is done to your satisfaction.</p></div></div>
+      <div class="why-card"><div class="why-icon">⚡</div><div><h3>Fast Response Times</h3><p>Most providers respond within 15 minutes. Emergency services available 24/7 across major cities.</p></div></div>
+      <div class="why-card"><div class="why-icon">📱</div><div><h3>Local Payment Methods</h3><p>Pay with Orange Money, Mascom MyZaka or Visa/Mastercard — whatever works best for you.</p></div></div>
+      <div class="why-card"><div class="why-icon">⭐</div><div><h3>Real Reviews, Real People</h3><p>Every review is from a verified booking. No fake reviews — just honest feedback from real Batswana customers.</p></div></div>
+      <div class="why-card"><div class="why-icon">📞</div><div><h3>24/7 Local Support</h3><p>Our support team is based in Botswana. Call, WhatsApp or email — someone is always available to help.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <span class="section-label">Join ProLink</span>
+  <h2>Ready to Find a <span>Trusted Professional?</span></h2>
+  <p>Join thousands of Batswana who get quality work done through ProLink every day.</p>
+  <div class="cta-btns">
+    <a href="services.html" class="btn-primary">Find a Service</a>
+    <a href="register.html" class="btn-outline">Join as a Provider</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-bottom">
+    <p>© 2024 ProLink · Powered by Bosele Legacy Holdings LLC · All rights reserved</p>
+    <div class="footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="contact.html">Contact</a><a href="#">Privacy</a></div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(e => e.forEach(el => {
+    if(el.isIntersecting){el.target.style.opacity='1';el.target.style.transform='translateY(0)';}
+  }),{threshold:0.1});
+  document.querySelectorAll('.mvs-card,.value-card,.team-card,.why-card,.roadmap-content').forEach(el => {
+    el.style.opacity='0';el.style.transform='translateY(24px)';el.style.transition='opacity 0.6s ease,transform 0.6s ease';observer.observe(el);
+  });
+</script>
+</body>
+</html>

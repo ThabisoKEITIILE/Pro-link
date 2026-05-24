@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In – ProLink Botswana</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0A0D1A;--navy-card:#0F1220;--navy-light:#141826;--gold:#C8952A;--gold-light:#E8B44A;--gold-shine:#F5D070;--white:#FFFFFF;--silver:#B8C0CC;--silver-light:#E8EAF0;--text-muted:#7A8399;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Poppins',sans-serif;background:var(--navy);color:var(--white);min-height:100vh;display:flex;flex-direction:column;}
+  body::before{content:'';position:fixed;top:-300px;right:-300px;width:800px;height:800px;background:radial-gradient(circle,rgba(200,149,42,0.08) 0%,transparent 70%);pointer-events:none;}
+
+  nav{position:fixed;top:0;width:100%;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;background:rgba(10,13,26,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(200,149,42,0.15);}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .logo-icon{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold-shine));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:var(--navy);}
+  .logo-text{font-size:22px;font-weight:800;}.logo-text span{color:var(--gold);}
+  .nav-back{color:var(--silver);text-decoration:none;font-size:14px;font-weight:500;display:flex;align-items:center;gap:6px;transition:color 0.2s;}
+  .nav-back:hover{color:var(--gold);}
+
+  .login-page{flex:1;display:flex;align-items:center;justify-content:center;padding:100px 5% 60px;}
+  .login-wrap{width:100%;max-width:440px;}
+  .login-header{text-align:center;margin-bottom:36px;}
+  .section-label{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;display:block;}
+  .login-header h1{font-size:32px;font-weight:900;margin-bottom:8px;}
+  .login-header h1 span{color:var(--gold);}
+  .login-header p{color:var(--silver);font-size:14px;}
+
+  /* Role tabs */
+  .role-tabs{display:flex;background:var(--navy-card);border:1px solid rgba(200,149,42,0.15);border-radius:12px;padding:5px;margin-bottom:28px;}
+  .role-tab{flex:1;padding:10px;border-radius:8px;border:none;background:transparent;color:var(--silver);font-size:13px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;transition:all 0.2s;}
+  .role-tab.active{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);}
+
+  .form-card{background:var(--navy-card);border:1px solid rgba(200,149,42,0.15);border-radius:24px;padding:36px;}
+  .form-group{margin-bottom:20px;}
+  .form-group label{display:block;font-size:13px;font-weight:600;color:var(--silver-light);margin-bottom:8px;}
+  .form-group input{width:100%;background:var(--navy-light);border:1px solid rgba(200,149,42,0.2);border-radius:10px;padding:14px 16px;color:var(--white);font-size:14px;font-family:'Poppins',sans-serif;outline:none;transition:border-color 0.2s;}
+  .form-group input:focus{border-color:var(--gold);}
+  .form-group input::placeholder{color:var(--text-muted);}
+  .password-wrap{position:relative;}
+  .password-wrap input{padding-right:48px;}
+  .toggle-pw{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;}
+  .form-options{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+  .remember{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--silver);cursor:pointer;}
+  .remember input{width:16px;height:16px;accent-color:var(--gold);}
+  .forgot{font-size:13px;color:var(--gold);text-decoration:none;font-weight:600;}
+  .forgot:hover{color:var(--gold-light);}
+  .btn-login{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-light));border:none;border-radius:12px;padding:16px;color:var(--navy);font-weight:800;font-size:16px;cursor:pointer;font-family:'Poppins',sans-serif;transition:all 0.2s;margin-bottom:20px;}
+  .btn-login:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(200,149,42,0.4);}
+  .divider-line{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+  .divider-line span{flex:1;height:1px;background:rgba(255,255,255,0.08);}
+  .divider-line p{font-size:12px;color:var(--text-muted);white-space:nowrap;}
+  .btn-google{width:100%;background:var(--navy-light);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:13px;color:var(--white);font-size:14px;font-weight:600;cursor:pointer;font-family:'Poppins',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;transition:all 0.2s;margin-bottom:20px;}
+  .btn-google:hover{border-color:rgba(200,149,42,0.3);}
+  .register-link{text-align:center;font-size:13px;color:var(--silver);}
+  .register-link a{color:var(--gold);font-weight:600;text-decoration:none;}
+  .error-msg{display:none;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444;border-radius:10px;padding:12px 16px;font-size:13px;margin-bottom:16px;text-align:center;}
+
+  footer{background:#07090F;padding:24px 5%;border-top:1px solid rgba(200,149,42,0.1);text-align:center;}
+  footer p{color:var(--text-muted);font-size:13px;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo"><div class="logo-icon">P</div><span class="logo-text">Pro<span>Link</span></span></a>
+  <a href="index.html" class="nav-back">← Back to ProLink</a>
+</nav>
+
+<div class="login-page">
+  <div class="login-wrap">
+    <div class="login-header">
+      <span class="section-label">Welcome Back</span>
+      <h1>Sign In to <span>ProLink</span></h1>
+      <p>Botswana's trusted professional services platform</p>
+    </div>
+
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="setRole(this,'Customer')">Customer</button>
+      <button class="role-tab" onclick="setRole(this,'Provider')">Service Provider</button>
+      <button class="role-tab" onclick="setRole(this,'Admin')">Admin</button>
+    </div>
+
+    <div class="form-card">
+      <div class="error-msg" id="errorMsg">Incorrect email or password. Please try again.</div>
+      <form onsubmit="login(event)">
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required id="emailInput"></div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input type="password" id="passwordInput" placeholder="Enter your password" required>
+            <button type="button" class="toggle-pw" onclick="togglePw()">👁</button>
+          </div>
+        </div>
+        <div class="form-options">
+          <label class="remember"><input type="checkbox"> Remember me</label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-login" id="loginBtn">Sign In</button>
+        <div class="divider-line"><span></span><p>or continue with</p><span></span></div>
+        <button type="button" class="btn-google">🇬 &nbsp;Continue with Google</button>
+        <div class="register-link">Don't have an account? <a href="register.html">Create Account</a></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer><p>© 2024 ProLink · Powered by Bosele Legacy Holdings LLC · All rights reserved</p></footer>
+
+<script>
+  let currentRole = 'Customer';
+  function setRole(btn, role) {
+    document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active'); currentRole = role;
+    document.getElementById('loginBtn').textContent = 'Sign In as ' + role;
+  }
+  function togglePw() {
+    const pw = document.getElementById('passwordInput');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+  }
+  let attempts = 0;
+  function login(e) {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    btn.textContent = 'Signing in...';
+    setTimeout(() => {
+      attempts++;
+      if (attempts < 2) {
+        document.getElementById('errorMsg').style.display = 'block';
+        btn.textContent = 'Sign In as ' + currentRole;
+      } else {
+        window.location = 'index.html';
+      }
+    }, 1000);
+  }
+</script>
+</body>
+</html>
